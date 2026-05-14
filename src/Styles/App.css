@@ -1,0 +1,51 @@
+.main-container {
+  padding: 20px;
+}
+
+.header {
+  background-color: #222;
+  color: white;
+  padding: 20px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header nav {
+  display: flex;
+  gap: 20px;
+}
+
+.header a {
+  color: white;
+  text-decoration: none;
+}
+
+.search-bar {
+  padding: 10px;
+  width: 250px;
+  margin-top: 20px;
+}
+
+.filter-bar {
+  padding: 10px;
+  margin-left: 10px;
+}
+
+.countries-grid {
+  margin-top: 30px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+  gap: 20px;
+}
+
+.country-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
