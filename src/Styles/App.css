@@ -103,3 +103,21 @@ body {
     grid-template-columns: 1fr;
   }
 }
+.fav-btn {
+  margin-top: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0.4rem 0;
+  color: var(--text-secondary);
+}
+
+.fav-btn--saved {
+  color: crimson;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 1rem;
+}

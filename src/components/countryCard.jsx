@@ -1,39 +1,75 @@
-import { useNavigate } from "react-router-dom"
+import { Link } from 'react-router-dom'
+import { useFavourites } from '../context/FavouritesContext'
 
 function CountryCard({ country }) {
-  const navigate = useNavigate()
+  const {
+    flags,
+    name,
+    population,
+    region,
+    capital,
+    cca3,
+  } = country
 
-  function handleClick() {
-    navigate(`/country/${country.alpha3Code}`)
+  const { favourites, dispatch } = useFavourites()
+
+  const isSaved = favourites.some(
+    (fav) => fav.cca3 === cca3
+  )
+
+  function handleFavouriteClick(e) {
+    e.stopPropagation()
+
+    if (isSaved) {
+      dispatch({
+        type: 'REMOVE_FAVOURITE',
+        payload: cca3,
+      })
+    } else {
+      dispatch({
+        type: 'ADD_FAVOURITE',
+        payload: country,
+      })
+    }
   }
 
   return (
-    <div className="card" onClick={handleClick}>
-
-      {/* Flag */}
+    <Link to={`/country/${cca3}`} className="card">
       <img
-        src={country.flag}
-        alt={country.name}
+        src={flags.svg}
+        alt={name.common}
         className="card__flag"
       />
 
-      {/* Country Name */}
-      <h3 className="card__title">
-        {country.name}
-      </h3>
+      <div className="card__body">
+        <h2 className="card__title">
+          {name.common}
+        </h2>
 
-      {/* Region */}
-      <p>
-        <strong>Region:</strong> {country.region}
-      </p>
+        <p>
+          <strong>Population:</strong>{' '}
+          {population.toLocaleString()}
+        </p>
 
-      {/* Population */}
-      <p>
-        <strong>Population:</strong>{" "}
-        {country.population.toLocaleString()}
-      </p>
+        <p>
+          <strong>Region:</strong> {region}
+        </p>
 
-    </div>
+        <p>
+          <strong>Capital:</strong>{' '}
+          {capital ? capital[0] : 'N/A'}
+        </p>
+
+        <button
+          className={`fav-btn ${
+            isSaved ? 'fav-btn--saved' : ''
+          }`}
+          onClick={handleFavouriteClick}
+        >
+          {isSaved ? '♥ Saved' : '♡ Save'}
+        </button>
+      </div>
+    </Link>
   )
 }
 
