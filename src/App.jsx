@@ -1,6 +1,6 @@
-import { Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import CountryPage from "./pages/CountryPage";
+import { Routes, Route } from "react-router-dom"
+import Home from "./pages/Home"
+import CountryPage from "./pages/CountryPage"
 
 function App() {
   return (
@@ -8,7 +8,7 @@ function App() {
       <Route path="/" element={<Home />} />
       <Route path="/country/:code" element={<CountryPage />} />
     </Routes>
-  );
+  )
 }
 
-export default App;
+export default App

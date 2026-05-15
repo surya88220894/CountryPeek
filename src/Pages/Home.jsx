@@ -1,78 +1,104 @@
-import { useState, useEffect } from "react";
-import CountryCard from "../components/CountryCard";
-import "../styles/App.css";
+import { useEffect, useState } from "react"
+import axios from "axios"
+
+import CountryCard from "../components/CountryCard"
+import SearchBar from "../components/SearchBar"
+import FilterBar from "../components/FilterBar"
 
 function Home() {
-  const [search, setSearch] = useState("");
-  const [countries, setCountries] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [countries, setCountries] = useState([])
+  const [search, setSearch] = useState("")
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState("")
 
-  useEffect(() => {
-    async function fetchCountries() {
-      if (!search) {
-        setCountries([]);
-        return;
-      }
+  // Part 4 states
+  const [region, setRegion] = useState("All")
+  const [sortBy, setSortBy] = useState("")
 
-      try {
-        setLoading(true);
-        setError(null);
+  // Fetch countries
+ useEffect(() => {
+  async function fetchCountries() {
+    try {
+      setLoading(true)
 
-        const response = await fetch(
-          `https://restcountries.com/v3.1/name/${search}`
-        );
+      const res = await fetch("https://restcountries.com/v2/all")
 
-        if (!response.ok) {
-          throw new Error("Country not found");
-        }
+      const data = await res.json()
 
-        const data = await response.json();
-
-        setCountries(data);
-      } catch (err) {
-        setError(err.message);
-        setCountries([]);
-      } finally {
-        setLoading(false);
-      }
+      setCountries(data)
+      setError("")
+    } catch (err) {
+      console.log(err)
+      setError("Failed to fetch countries")
+    } finally {
+      setLoading(false)
     }
+  }
 
-    fetchCountries();
-  }, [search]);
+  fetchCountries()
+}, [])
+
+  // ✅ Derived state (NO mutation, safe rendering)
+  const displayed = [...(countries || [])]
+    .filter((country) => {
+      const matchesSearch = country?.name?.common
+        ?.toLowerCase()
+        .includes(search.toLowerCase())
+
+      const matchesRegion =
+        region === "All" || country?.region === region
+
+      return matchesSearch && matchesRegion
+    })
+    .sort((a, b) => {
+      if (sortBy === "name") {
+        return a.name.common.localeCompare(b.name.common)
+      }
+
+      if (sortBy === "population") {
+        return b.population - a.population
+      }
+
+      return 0
+    })
 
   return (
-    <div className="app">
-      <h1 className="app-title">CountryPeek</h1>
+    <div className="home">
 
-      <input
-        type="text"
-        placeholder="Search for a country..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-        className="search-input"
+      {/* Search */}
+      <SearchBar search={search} setSearch={setSearch} />
+
+      {/* Filter + Sort */}
+      <FilterBar
+        region={region}
+        onRegionChange={setRegion}
+        sortBy={sortBy}
+        onSortChange={setSortBy}
       />
 
-      {loading && (
-        <p className="page-status">Loading countries...</p>
+      {/* Loading */}
+      {loading && <p>Loading countries...</p>}
+
+      {/* Error */}
+      {error && <p>{error}</p>}
+
+      {/* Empty state */}
+      {!loading && !error && displayed.length === 0 && (
+        <p>No countries found</p>
       )}
 
-      {error && (
-        <p className="page-status page-status--error">
-          {error}
-        </p>
-      )}
-
-      <div className="countries-grid">
-        {countries.map((country) => (
+      {/* Cards */}
+      <div className="cards-grid">
+        {displayed.map((country) => (
           <CountryCard
             key={country.cca3}
             country={country}
           />
         ))}
       </div>
+
     </div>
-  );
+  )
 }
 
-export default Home;
+export default Home
