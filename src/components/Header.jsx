@@ -6,7 +6,7 @@ function Header() {
       <h1>🌍 CountryPeek</h1>
 
       <nav>
-        <Link to="/">Home</Link>
+        <Link to="/">Homepage</Link>
         <Link to="/favourites">Favourites</Link>
       </nav>
     </header>
